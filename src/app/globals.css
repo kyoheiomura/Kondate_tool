@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* === Primary: Green === */
+  --color-primary-50: #F0F9F4;
+  --color-primary-100: #D1EDDB;
+  --color-primary-200: #A8DDB8;
+  --color-primary-400: #5CB87A;
+  --color-primary-600: #3A8F56;
+  --color-primary-800: #1E5E33;
+
+  /* === Warm Accent: Orange === */
+  --color-warm-50: #FFF8F0;
+  --color-warm-100: #FFEDDA;
+  --color-warm-200: #FFDBB5;
+  --color-warm-400: #F5A855;
+  --color-warm-600: #D4862A;
+  --color-warm-800: #8B5A1B;
+
+  /* === Caution: Coral === */
+  --color-caution-50: #FFF0ED;
+  --color-caution-100: #FFD4CC;
+  --color-caution-400: #E8725C;
+  --color-caution-600: #C4503B;
+  --color-caution-800: #8B3327;
+
+  /* === Sage: Neutral === */
+  --color-sage-50: #F5F7F3;
+  --color-sage-100: #E2E8DC;
+  --color-sage-200: #C8D4BE;
+  --color-sage-400: #8FA280;
+  --color-sage-600: #6B7E5E;
+  --color-sage-800: #4A5840;
+
+  /* === Semantic === */
+  --color-success: #5CB87A;
+  --color-warning: #F5A855;
+  --color-danger: #E8725C;
+  --color-info: #5B9BD5;
+
+  /* === Surface === */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F5F7F3;
+  --color-bg-page: #FAFBF8;
+
+  /* === Text === */
+  --color-text-primary: #2D3328;
+  --color-text-secondary: #6B7E5E;
+  --color-text-tertiary: #8FA280;
+  --color-text-on-primary: #FFFFFF;
+
+  /* === Border === */
+  --color-border-light: #E2E8DC;
+  --color-border-default: #C8D4BE;
+  --color-border-emphasis: #8FA280;
+
+  /* === Radius === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* === Transition === */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.35s ease;
+
+  /* === Font === */
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-number: var(--font-inter), var(--font-noto-sans-jp), sans-serif;
+
+  /* === Font size scale === */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  line-height: 1.7;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: 3px;
+}
+
+/* Pulse animation for AI loading */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.8s ease-in-out infinite;
+}
+
+/* Skeleton loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-100) 25%,
+    var(--color-primary-200) 50%,
+    var(--color-primary-100) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  header, .no-print {
+    display: none !important;
+  }
+  .print-break {
+    page-break-before: always;
+  }
+}
